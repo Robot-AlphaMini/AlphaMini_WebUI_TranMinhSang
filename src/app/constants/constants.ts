@@ -1,12 +1,12 @@
-export const webURL = "https://alpha-code.site";
-export const apiPythonUrl = "https://backend.alpha-code.site"
-export const apiCoursesUrl = "https://course-service.alpha-code.site/api/v1"
-export const apiUsersUrl = "https://user-service.alpha-code.site/api/v1"
-export const apiActivitiesUrl = "https://activity-service.alpha-code.site/api/v1"
-export const apiRobotsUrl = "https://robot-service.alpha-code.site/api/v1"
-export const apiPaymentsUrl = "https://payment-service.alpha-code.site/api/v1"
-export const socketUrl = "wss://backend.alpha-code.site/ws";
-export const userServiceSocketUrl = "https://user-service.alpha-code.site/ws";
+export const webURL = process.env.NEXT_PUBLIC_WEB_URL || "https://alpa.vn";
+export const apiPythonUrl = process.env.NEXT_PUBLIC_BACKEND_URL || "https://backend.alpa.vn";
+export const apiCoursesUrl = process.env.NEXT_PUBLIC_API_COURSES_URL || "https://course-service.alpa.vn/api/v1";
+export const apiUsersUrl = process.env.NEXT_PUBLIC_API_USERS_URL || "https://user-service.alpa.vn/api/v1";
+export const apiActivitiesUrl = process.env.NEXT_PUBLIC_API_ACTIVITIES_URL || "https://activity-service.alpa.vn/api/v1";
+export const apiRobotsUrl = process.env.NEXT_PUBLIC_API_ROBOTS_URL || "https://robot-service.alpa.vn/api/v1";
+export const apiPaymentsUrl = process.env.NEXT_PUBLIC_API_PAYMENTS_URL || "https://payment-service.alpa.vn/api/v1";
+export const socketUrl = process.env.NEXT_PUBLIC_SOCKET_URL || "wss://backend.alpa.vn/ws";
+export const userServiceSocketUrl = process.env.NEXT_PUBLIC_USER_SOCKET_URL || "https://user-service.alpa.vn/ws";
 //export const socketUrl = "ws://192.168.1.240:8000/ws";
 //export const apiPythonUrl = "http://192.168.1.240:8000"
 //export const apiCoursesUrl = "http://localhost:8091/api/v1"
@@ -14,5 +14,3 @@ export const userServiceSocketUrl = "https://user-service.alpha-code.site/ws";
 //export const apiPaymentsUrl = "http://localhost:8095/api/v1"
 //export const apiUsersUrl = "http://localhost:8082/api/v1"
 //export const userServiceSocketUrl = "http://localhost:8082/ws"; // DÙNG http, không ws://
-
-

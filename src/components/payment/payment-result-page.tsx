@@ -10,8 +10,14 @@ import { useLicenseKey } from "@/features/license-key/hooks/use-license-key";
 export default function PaymentResultPage() {
   const searchParams = useSearchParams();
 
-  const success =
-    String(searchParams.get("success") ?? "").toLowerCase() === "true";
+  const code = searchParams.get("code");
+  const cancel = searchParams.get("cancel");
+  const status = searchParams.get("status");
+
+  const isSuccessParam = String(searchParams.get("success") ?? "").toLowerCase() === "true";
+  const isPayOSSuccess = code === "00" && String(cancel) === "false" && status === "PAID";
+
+  const success = isSuccessParam || isPayOSSuccess;
   const category = searchParams.get("category") || undefined;
   const id = searchParams.get("id") || undefined;
 
@@ -38,11 +44,10 @@ export default function PaymentResultPage() {
   return (
     <div
       className={`min-h-screen flex items-center justify-center px-4 relative overflow-hidden
-      ${
-        success
+      ${success
           ? "bg-gradient-to-b from-white via-gray-50 to-green-50"
           : "bg-gradient-to-b from-white via-gray-50 to-red-50"
-      }`}
+        }`}
     >
       {/* Grid pattern */}
       <div className="absolute inset-0">
